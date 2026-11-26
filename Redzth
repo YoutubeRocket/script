@@ -1,0 +1,167 @@
+-- ==========================================
+-- สคริปต์: Redz Hub (Bloxfruits)
+-- แปลภาษาไทยโดย: Rocket 
+-- ==========================================
+
+local CoreGui = game:GetService("CoreGui")
+local StarterGui = game:GetService("StarterGui")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local GuiService = gethui and gethui() or CoreGui
+
+-- 🚀 1. โหลดสคริปต์หลัก (โครงสร้างเดิมที่รันติดแน่นอน)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Redz/v4.luau"))()
+    end)
+end)
+
+-- ⚙️ 2. คลังคำศัพท์แปลภาษา (Dictionary: English -> Thai)
+local dict = {
+    -- [หัวข้อหน้าต่างหลัก & แถบด้านบน]
+    ["RedZ Hub"] = "RedZ Hub 🇹🇭",
+    ["Blox Fruits"] = "Blox Fruits ภาษาไทย (Rocket)",
+    ["Info And Status"] = "ข้อมูลและสถานะ",
+    ["Farming"] = "ฟาร์ม",
+    ["Setting"] = "ตั้งค่า",
+    ["Fishing"] = "ตกปลา",
+    ["Quest And Item"] = "เควสและไอเทม",
+    ["Sea Event"] = "กิจกรรมทะเล",
+    ["Volcano Event"] = "กิจกรรมภูเขาไฟ",
+    ["Mirage And Race"] = "เกาะมายาและเผ่า",
+    ["Stats And Esp"] = "ค่าสเตตัสและ ESP",
+    ["Fruit And Raid"] = "ผลปีศาจและเรด",
+    ["Local Player"] = "ตัวละคร",
+    ["Teleport"] = "วาร์ป",
+    ["Shopping"] = "ร้านค้า",
+    ["Miscellaneous"] = "อื่น ๆ",
+        -- [หมวด System: Farming]
+    -- [Farming - ฟาร์ม]
+    ["Select Weapon"] = "เลือกอาวุธ",
+    ["UI Scale"] = "ขนาด UI",
+    ["Farming"] = "ฟาร์ม",
+    ["Auto Farm Level"] = "ฟาร์มเลเวลอัตโนมัติ",
+    ["Auto Farm Nearest"] = "ฟาร์มศัตรูที่อยู่ใกล้ที่สุด",
+    ["Auto Factory Raid"] = "ลงเรดโรงงานอัตโนมัติ",
+    ["Auto Pirate Raid"] = "ลงเรดโจรสลัดอัตโนมัติ",
+    ["Auto Farm Ectoplasm"] = "ฟาร์ม Ectoplasm อัตโนมัติ",
+    ["Chest"] = "หีบสมบัติ",
+    ["Auto Farm Chest"] = "ฟาร์มหีบอัตโนมัติ",
+    ["Auto Chest Bypass"] = "ฟาร์มหีบแบบ Bypass",
+    ["Stop Farm for FOD & Chalice"] = "หยุดฟาร์มเมื่อได้รับ FOD หรือ Chalice",
+    ["Berry"] = "เบอร์รี่",
+    ["Auto Farm Berry"] = "ฟาร์มเบอร์รี่อัตโนมัติ",
+    ["Auto Farm Berry + Hop"] = "ฟาร์มเบอร์รี่ + ย้ายเซิร์ฟ",
+    ["Farm Mob"] = "ฟาร์มมอนสเตอร์",
+    ["Select Mob"] = "เลือกมอนสเตอร์",
+    ["Auto Farm Mob"] = "ฟาร์มมอนสเตอร์อัตโนมัติ",
+    ["Farm Island"] = "ฟาร์มตามเกาะ",
+    ["Select Island"] = "เลือกเกาะ",
+    ["Auto Farm Island"] = "ฟาร์มตามเกาะอัตโนมัติ",
+    ["Elite Hunter"] = "นักล่า Elite",
+    ["Elite Hunter "] = "นักล่า Elite",
+    ["Auto Farm Elite Hunter"] = "ฟาร์ม Elite อัตโนมัติ",
+    ["Auto Farm Elite Hunter + Hop"] = "ฟาร์ม Elite + ย้ายเซิร์ฟ",
+    ["Rip Indra"] = "บอส Rip Indra",
+    ["Auto Farm Rip Indra"] = "ฟาร์ม Rip Indra อัตโนมัติ",
+    ["Auto Unlocked Haki"] = "ปลดล็อกฮาคิอัตโนมัติ",
+    ["Cake Prince"] = "บอส Cake Prince",
+    ["Auto Farm Cake Prince"] = "ฟาร์ม Cake Prince อัตโนมัติ",
+    ["Accept Quests"] = "รับเควส",
+    ["Auto Summon Cake Prince"] = "อัญเชิญ Cake Prince อัตโนมัติ",
+    ["Auto Farm Dough King"] = "ฟาร์ม Dough King อัตโนมัติ",
+    ["Auto Farm Dough King Fully"] = "ฟาร์ม Dough King แบบครบทุกขั้นตอน",
+    ["Auto Farm Dough King + Hop"] = "ฟาร์ม Dough King + ย้ายเซิร์ฟ",
+    ["Bone"] = "กระดูก",
+    ["Bones"] = "จำนวนกระดูก",
+    ["Auto Farm Bone"] = "ฟาร์มกระดูกอัตโนมัติ",
+    ["Auto Random Bones"] = "สุ่มของด้วยกระดูกอัตโนมัติ",
+    ["Auto Soul Reaper"] = "ฟาร์ม Soul Reaper อัตโนมัติ",
+    ["Auto Try Luck Gravestone"] = "เสี่ยงโชคที่หลุมศพอัตโนมัติ",
+    ["Auto Pray Gravestone"] = "อธิษฐานที่หลุมศพอัตโนมัติ",
+    ["Tyrant of the Skies"] = "บอส Tyrant of the Skies",
+    ["Boss Spawn"] = "สถานะการเกิดของบอส",
+    ["Check Status Eyes"] = "ตรวจสอบสถานะดวงตา",
+    ["Auto Farm Tyrant of the Skies"] = "ฟาร์ม Tyrant of the Skies อัตโนมัติ",
+    ["Auto Summon Tyrant of the Skies"] = "อัญเชิญ Tyrant of the Skies อัตโนมัติ",
+    ["Material"] = "วัตถุดิบ",
+    ["Select Material"] = "เลือกวัตถุดิบ",
+    ["Auto Farm Material"] = "ฟาร์มวัตถุดิบอัตโนมัติ",
+    ["Boss"] = "บอส",
+    ["Select Boss"] = "เลือกบอส",
+    ["Auto Farm Boss"] = "ฟาร์มบอสอัตโนมัติ",
+    ["Auto Farm All Boss"] = "ฟาร์มบอสทั้งหมดอัตโนมัติ",
+    ["Mastery"] = "มาสเตอรี่",
+    ["Choose Island"] = "เลือกเกาะ",
+    ["NPC Health % Switch to Weapon"] = "เปอร์เซ็นต์ HP สำหรับสลับอาวุธ",
+    ["Switches to mastery weapon moves when NPC HP drops below this percent"] = "สลับไปใช้สกิลของอาวุธที่ต้องการเก็บมาสเตอรี่ เมื่อ HP ของศัตรูต่ำกว่าเปอร์เซ็นต์ที่กำหนด",
+    ["Select Skills"] = "เลือกสกิล",
+    ["Select which skills to spam (locked skills are auto-skipped)"] = "เลือกสกิลที่ต้องการใช้ซ้ำ (ข้ามสกิลที่ยังไม่ปลดล็อกโดยอัตโนมัติ)",
+    ["Auto Mastery Fruits"] = "ฟาร์มมาสเตอรี่ผลปีศาจอัตโนมัติ",
+    ["Auto Mastery Gun"] = "ฟาร์มมาสเตอรี่ปืนอัตโนมัติ",
+    ["Auto Mastery All Sword"] = "ฟาร์มมาสเตอรี่ดาบทั้งหมดอัตโนมัติ",
+
+    } -- ปิด Dictionary
+
+-- 3. ระบบจัดการคำศัพท์
+local function Normalize(text)
+    return text:lower():match("^%s*(.-)%s*$")
+end
+
+local normalizedDict = {}
+
+for english, thai in pairs(dict) do
+    normalizedDict[Normalize(english)] = thai
+end
+
+-- 4. ระบบแปลภาษา
+local function Translate(text)
+    return normalizedDict[Normalize(text)] or text
+end
+
+-- 5. ระบบติดตามข้อความ
+local trackedUI = setmetatable({}, {__mode = "k"})
+
+local function TrackElement(obj)
+    if not (
+        obj:IsA("TextLabel")
+        or obj:IsA("TextButton")
+        or obj:IsA("TextBox")
+    ) then
+        return
+    end
+
+    if trackedUI[obj] then
+        return
+    end
+
+    trackedUI[obj] = true
+
+    local function Update()
+        local translated = Translate(obj.Text)
+
+        if translated ~= obj.Text then
+            obj.Text = translated
+        end
+    end
+
+    obj:GetPropertyChangedSignal("Text"):Connect(Update)
+
+    Update()
+end
+
+-- 6. ระบบติดตามหน้าต่าง UI
+local function StartTranslation(root)
+    root.DescendantAdded:Connect(TrackElement)
+
+    for _, obj in ipairs(root:GetDescendants()) do
+        TrackElement(obj)
+    end
+end
+
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+StartTranslation(PlayerGui)
+
+print("[Rocket] Thai Translation Loaded!")
